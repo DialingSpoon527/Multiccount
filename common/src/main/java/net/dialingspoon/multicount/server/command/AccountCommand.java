@@ -1,7 +1,6 @@
 package net.dialingspoon.multicount.server.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.dialingspoon.multicount.Multicount;
@@ -9,18 +8,19 @@ import net.dialingspoon.multicount.server.interfaces.PlayerAdditions;
 import net.dialingspoon.multicount.server.interfaces.PlayerManagerAdditions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
 
 public class AccountCommand {
     public static void register(CommandDispatcher<CommandSourceStack> serverCommandSourceCommandDispatcher) {
         // /account [account number(optional)]
         serverCommandSourceCommandDispatcher.register(
                 Commands.literal("account")
-                        .then(Commands.argument("account number", IntegerArgumentType.integer(1))
+                        .then(Commands.argument("account number", IntegerArgument.integer(1))
                                 .executes(ctx -> run(ctx.getSource(), getInteger(ctx, "account number"))))
                         .executes(ctx -> run(ctx.getSource(), -1)) // Executes the command without an account number
         );

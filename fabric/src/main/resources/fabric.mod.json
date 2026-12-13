@@ -3,7 +3,7 @@
   "id": "multicount",
   "version": "${version}",
   "name": "Multicount",
-  "description": "a server-side mod that allows players to create and switch between multiple saves",
+  "description": "A server-side mod that allows players to create and switch between multiple saves.",
   "authors": [
     "DialingSpoon527"
   ],
@@ -29,9 +29,9 @@
     "multicount.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.14.9",
-    "minecraft": ">26.2",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">26.3",
+    "java": ">=25",
     "fabric-api": "*"
   },
   "suggests": {

@@ -1,13 +1,13 @@
 package net.dialingspoon.multicount.server.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.dialingspoon.multicount.Multicount;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.players.NameAndId;
 import org.jetbrains.annotations.Nullable;
 
@@ -15,21 +15,23 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+
 public class MaxAccountCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         // /accountmax [maxCount] <targets(optional)>
         dispatcher.register(Commands.literal("accountmax")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-                .then(Commands.argument("maxCount", IntegerArgumentType.integer(0))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+                .then(Commands.argument("maxCount", IntegerArgument.integer(0))
                         .executes(context -> execute(
                                 (CommandSourceStack) context.getSource(),
-                                IntegerArgumentType.getInteger(context, "maxCount"),
+                                getInteger(context, "maxCount"),
                                 null
                         ))
                         .then(Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(context -> execute(
                                         (CommandSourceStack) context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "maxCount"),
+                                        getInteger(context, "maxCount"),
                                         GameProfileArgument.getGameProfiles(context, "targets")
                                 ))
                         )

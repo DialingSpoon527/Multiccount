@@ -2,11 +2,11 @@ package net.dialingspoon.multicount.server.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.dialingspoon.multicount.Multicount;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.players.NameAndId;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,7 +16,7 @@ public class MaxAccountQueryCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         // /accountmax query <targets(optional)>
         dispatcher.register(Commands.literal("accountmax")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("query")
                         .executes(context -> execute((CommandSourceStack) context.getSource(), null))
                         .then(Commands.argument("targets", GameProfileArgument.gameProfile())

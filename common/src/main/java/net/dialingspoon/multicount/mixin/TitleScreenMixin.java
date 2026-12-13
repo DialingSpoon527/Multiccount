@@ -44,11 +44,11 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At(value = "TAIL"))
-    private void renderNum(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci, @Local(ordinal = 1) float f) {
+    private void renderNum(GuiGraphicsExtractor graphics, CallbackInfo ci, @Local(name = "widgetFade") float widgetFade) {
         String accountString = String.valueOf(Multicount.accountHandler.account);
         int textWidth = this.font.width(accountString);
         int xPos = (this.width - textWidth) / 2;
-        graphics.text(this.font, accountString, xPos - 111, this.height / 4 + 78, ARGB.color(f, -1));
+        graphics.text(this.font, accountString, xPos - 111, this.height / 4 + 78, ARGB.color(widgetFade, -1));
     }
 
 }
