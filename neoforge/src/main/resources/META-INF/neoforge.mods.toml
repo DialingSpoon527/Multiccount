@@ -1,31 +1,32 @@
 modLoader = "javafml"
-loaderVersion = "[6,)"
-issueTrackerURL = "https://github.com/DialingSpoon527/Multicount/issues"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/DialingSpoon527/${git}/issues"
 license = "MIT"
 
 [[mods]]
-modId = "multicount"
-version = "${version}"
-displayName = "Multicount"
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+displayURL = "https://github.com/DialingSpoon527/${git}"
 authors = "DialingSpoon527"
-description = '''
-A server-side mod that allows players to create and switch between multiple saves.
-'''
-iconFile = "icon.png"
+description = """
+${mod_description}
+"""
+iconFile = "assets/${mod_id}/icon.png"
 
 [[mixins]]
-config = "multicount.mixins.json"
+config = "${mod_code_id}.mixins.json"
 
-[[dependencies.multicount]]
+[[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "(26.3, )"
+versionRange = "(${minecraft_after}, ${minecraft_before})"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.multicount]]
+[[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "(26.3, )"
+versionRange = "(${minecraft_after}, ${minecraft_before})"
 ordering = "NONE"
 side = "BOTH"

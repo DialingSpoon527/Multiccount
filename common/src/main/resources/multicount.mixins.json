@@ -1,11 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.dialingspoon.multicount.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "server": [
-    "PlayerMixin"
-  ],
+  "package": "${mod_package}.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [
     "PlayerManagerMixin",
     "PlayerSaveHandlerMixin"
@@ -15,6 +12,9 @@
     "IntegratedServerMixin",
     "SingleplayerPlayerListMixin",
     "TitleScreenMixin"
+  ],
+  "server": [
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

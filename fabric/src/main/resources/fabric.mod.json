@@ -1,40 +1,37 @@
 {
   "schemaVersion": 1,
-  "id": "multicount",
-  "version": "${version}",
-  "name": "Multicount",
-  "description": "A server-side mod that allows players to create and switch between multiple saves.",
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
   "authors": [
     "DialingSpoon527"
   ],
   "contact": {
-    "sources": "https://github.com/DialingSpoon527/Multicount",
-    "issues": "https://github.com/DialingSpoon527/Multicount/issues"
+    "sources": "https://github.com/DialingSpoon527/${git}",
+    "issues": "https://github.com/DialingSpoon527/${git}/issues"
   },
   "license": "MIT",
-  "icon": "icon.png",
-  "environment": "*",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "${fabric_environment}",
   "entrypoints": {
     "main": [
-      "net.dialingspoon.multicount.fabric.MulticountFabric"
+      "${mod_package}.fabric.${mod_class}Fabric"
     ],
     "client": [
-      "net.dialingspoon.multicount.fabric.MulticountFabricClient"
+      "${mod_package}.fabric.${mod_class}FabricClient"
     ],
     "server": [
-      "net.dialingspoon.multicount.fabric.MulticountFabricServer"
+      "${mod_package}.fabric.${mod_class}FabricServer"
     ]
   },
   "mixins": [
-    "multicount.mixins.json"
+    "${mod_code_id}.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.20.1",
-    "minecraft": ">26.3",
-    "java": ">=25",
+    "fabricloader": "*",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=${java_version}",
     "fabric-api": "*"
-  },
-  "suggests": {
-    "another-mod": "*"
   }
 }
